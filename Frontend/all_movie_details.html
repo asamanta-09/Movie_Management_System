@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Movie Details</title>
+    <link rel="stylesheet" href="/css_files/view_details.css">
+</head>
+
+<body>
+    <h2>Movie Details</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>S_No</th>
+                <th>Movie Name</th>
+                <th>Release Date</th>
+                <th>Director</th>
+                <th>Genre</th>
+                <th>Production Company</th>
+                <th>Running Length</th>
+            </tr>
+        </thead>
+        <tbody id="movie-list">
+            <!-- movie list will display here -->
+        </tbody>
+    </table>
+
+    <script>
+         fetch('/getAllDetails')
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error('Network response was not ok ' + res.statusText);
+                }
+                return res.json();
+            })
+            .then(data => {
+                const tbody = document.getElementById('movie-list');
+                let i = 1;
+                data.forEach(movies => {
+                    const row = document.createElement('tr');
+                    row.innerHTML =
+                        `<td>${i}</td>
+                        <td>${movies.title}</td>
+                        <td>${movies.year_of_release}</td>
+                        <td>${movies.director_name}</td>
+                        <td>${movies.genre}</td>
+                        <td>${movies.production_company}</td>
+                        <td>${movies.running_length}</td>
+                    `;
+                    tbody.append(row);
+                    i++;
+                });
+            })
+            .catch(err => console.error('Error fetching production companies:', err));
+    </script>
+</body>
+
+</html>

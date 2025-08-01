@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Specific Movie Details</title>
+    <link rel="stylesheet" href="/css_files/view_details.css">
+</head>
+
+<body>
+    <h2>Specific Movie Details</h2>
+    
+    <form method="get" action="/getMovieDetails" id="getMovieDetails"> 
+        <div class="form-group">
+            <label for="search">Details of the movie released:</label>
+            <select name="search_movie" id="search" onchange="displayInputField()">
+                <option value="" selected disabled>Select</option>
+                <option value="production_company">Production Company</option>
+                <option value="time_range">Time Range</option>
+            </select>
+        </div>
+        <div id="range" class="form-group" style="display: none;">
+            <label>Enter year range:</label>
+            <input type="text" id="frange" name="frange" placeholder="First range">
+            <input type="text" id="lrange" name="lrange" placeholder="Last range">
+        </div>
+        <div id="p-company" class="form-group" style="display: none;">
+            <label for="pcompany">Select Production Company:</label>
+            <select name="pcompany" id="pcompany">
+                <option value="" selected disabled>Select</option>
+            </select>
+        </div>
+        <div class="form-group submit-class">
+            <input type="submit" value="Proceed">
+        </div>
+    </form>
+
+    <div>
+        <table>
+            <thead>
+                <tr>
+                    <th>S_No</th>
+                    <th>Movie Name</th>
+                    <th>Release Date</th>
+                    <th>Director</th>
+                    <th>Genre</th>
+                    <th>Production Company</th>
+                    <th>Running Length</th>
+                </tr>
+            </thead>
+            <tbody id="movie-list">
+                <!-- movie list will display here -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        function displayInputField() {
+            var search = document.getElementById('search').value;
+            var p_company = document.getElementById('p-company');
+            var range = document.getElementById('range');
+
+            if (search === 'production_company') {
+                p_company.style.display = 'block';
+                range.style.display = 'none';
+            } else if (search === 'time_range') {
+                p_company.style.display = 'none';
+                range.style.display = 'block';
+            } else {
+                p_company.style.display = 'none';
+                range.style.display = 'none';
+            }
+        }
+    </script>
+    <script>
+        fetch('/productions')
+            .then(response => response.json())
+            .then(data => {
+                const select = document.getElementById('pcompany');
+                data.forEach(company => {
+                    const option = document.createElement('option');
+                    option.innerText = company.name;
+                    select.append(option);
+                });
+            })
+            .catch(err => console.error('Error fetching production companies:', err));
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const movieForm = document.getElementById('getMovieDetails');
+            movieForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                const formData = new FormData(movieForm);
+                const params = new URLSearchParams(formData);
+
+                fetch(`/getMovieDetails?${params.toString()}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        const tbody = document.getElementById('movie-list');
+                        tbody.innerHTML = '';
+                        let i = 1;
+                        data.forEach(movie => {
+                            const row = document.createElement('tr');
+                            row.innerHTML =
+                                `<td>${i}</td>
+                                <td>${movie.title}</td>
+                                <td>${movie.year_of_release}</td>
+                                <td>${movie.director_name}</td>
+                                <td>${movie.genre}</td>
+                                <td>${movie.production_company}</td>
+                                <td>${movie.running_length}</td>
+                            `;
+                            tbody.append(row);
+                            i++;
+                        });
+                    })
+                    .catch(err => console.error('Error fetching movie details:', err));
+            });
+        });
+    </script>
+</body>
+
+</html>

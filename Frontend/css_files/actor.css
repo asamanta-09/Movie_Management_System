@@ -1,0 +1,94 @@
+
+    body {
+        background-image: url(/img_file/image5.webp);
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-size: cover;
+    }
+
+    h2 {
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        color: aliceblue;
+        text-align: center; 
+        font-size: 37px;
+    }
+
+    .form-body {
+        display: block;
+        justify-content: left;
+        align-items: center;
+        min-height: 10vh;
+    }
+
+    form {
+        margin-left: 200px;
+        background: rgba(0, 0, 0, 0.6);
+        padding: 20px;
+        border-radius: 8px;
+        display: flex;
+        flex-wrap: wrap;
+        width: 60%;
+    }
+
+    .form-column {
+        flex: 1;
+        min-width: 300px;
+        padding: 10px;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    label {
+        color: aliceblue;
+        font-family: 'Baskerville Old Face', 'Arial Narrow', Arial, sans-serif;
+        font-weight: 600;
+        font-size: 20px;
+    }
+
+    input[type="text"], input[type="date"], select, textarea {
+        display: block;
+        margin-top: 10px;
+        padding: 10px;
+        border: 3px solid rgba(185, 132, 56, 0.71);
+        box-sizing: border-box;
+        border-radius: 8px;
+        width: 100%;
+        font-family: 'Baskerville Old Face', 'Arial Narrow', Arial, sans-serif;
+    }
+
+    textarea {
+        resize: none;
+        height: 205px;
+    }
+
+    input[type="submit"] {
+        background: linear-gradient(#fff, rgb(249, 165, 81));
+        font-weight: 800;
+        font-size: 20px;
+        cursor: pointer;
+        font-family: 'Baskerville Old Face', 'Arial Narrow', Arial, sans-serif;
+    }
+
+    .submit-class {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 16px;
+    }
+
+    .select2-container--default .select2-selection--multiple {
+        background-color: #f0f0f0;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        padding: 5px;
+        font-family: 'Baskerville Old Face', 'Arial Narrow', Arial, sans-serif;
+        background: linear-gradient(#fff, rgb(229, 210, 191));
+        font-size: 15px;
+    }

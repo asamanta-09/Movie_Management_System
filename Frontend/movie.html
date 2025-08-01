@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie</title>
+    <link rel="stylesheet" href="/css_files/movie.css">
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+</head>
+
+<body>
+    <h2>Movie Form</h2>
+    <div class="form-body">
+        <form method="post" action="/insert_movie">
+            <div class="form-column">
+                <div class="form-group">
+                    <label for="id">Movie Id:&nbsp;</label>
+                    <input type="text" name="m_id" id="id" placeholder="M01" required autofocus>
+                </div>
+                <div class="form-group">
+                    <label for="title">Movie Title:&nbsp;</label>
+                    <input type="text" name="title" id="title" placeholder="Enter movie title" required autofocus>
+                </div>
+                <div class="form-group">
+                    <label for="release">Year of Release:&nbsp;</label>
+                    <select name="release_year" id="ryear">
+                        <option value="none" selected disabled>select</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="genre">Genre:&nbsp;</label>
+                    <select name="genre" id="genre">
+                        <option value="none" selected disabled>select</option>
+                        <option value="comedy">Comedy</option>
+                        <option value="action">Action</option>
+                        <option value="horror">Horror</option>
+                        <option value="drama">Drama</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-column">
+                <div class="form-group">
+                    <label for="length">Movie Length:&nbsp;</label>
+                    <input type="text" name="length" id="length" placeholder="192" autofocus>
+                </div>
+                <div class="form-group">
+                    <label for="pcompany">Production Company:&nbsp;</label>
+                    <select name="production_company" id="pcompany" multiple="multiple">
+                        <option value="none" disabled>select</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="plot-outline">Plot Outline:&nbsp;</label>
+                    <textarea name="movie_plot" id="plot_outline" rows="5" cols="30" placeholder="Enter the plot"></textarea>
+                </div>
+                <div class="form-group submit-class">
+                    <a href="index.html">Go Back</a>
+                    <input type="submit" value="Upload">
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $('#pcompany').select2({
+                placeholder: "select production companies",
+                allowClear: true
+            });
+
+            const yearSelect = document.getElementById('ryear');
+            for (let year = 1980; year <= 2024; year++) {
+                const option = document.createElement('option');
+                option.value = year;
+                option.textContent = year;
+                yearSelect.appendChild(option);
+            }
+
+            fetch('/productions')
+                .then(res => {
+                    if (!res.ok) {
+                        throw new Error('Network response was not ok ' + res.statusText);
+                    }
+                    return res.json();
+                })
+                .then(data => {
+                    const select = document.getElementById('pcompany');
+                    data.forEach(company => {
+                        const option = document.createElement('option');
+                        option.innerHTML = company.name;
+                        select.append(option);
+                    });
+                })
+                .catch(err => console.error('Error fetching production companies:', err));
+        });
+    </script>
+</body>
+
+</html>
